@@ -1,0 +1,151 @@
+<!doctype html>
+<html>
+<head>
+  <title>Students</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      background: radial-gradient(#e38648ff, #704f39ff);
+      display: grid;
+      place-items: center;
+      place-content: center;
+      font-family: Arial;
+    }
+
+    .collapsible {
+      background-color: #07a5a0ff;
+      color: black;
+      cursor: pointer;
+      padding: 10px;
+      width: 90vw;
+      border: 1.5px solid black;
+      text-align: left;
+      outline: none;
+      font-size: 18px;
+      margin-top: 8px;
+      transition: 0.4s;
+    }
+
+    .active, .collapsible:hover {
+      background-color: #75d0c3ff;
+    }
+
+    .content {
+      padding: 0 18px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      background-color: #FCCF5F;
+      width: 90vw;
+      border-left: 1.5px solid black;
+      border-right: 1.5px solid black;
+      border-bottom: 1.5px solid black;
+    }
+
+    .delete-btn {
+      margin: 10px 0;
+      padding: 6px 12px;
+      border: none;
+      cursor: pointer;
+      background: #A10300;
+      color: white;
+      border-radius: 4px;
+    }
+
+    .delete-btn:disabled {
+      background: gray;
+      cursor: not-allowed;
+    }
+
+    .myh1 {
+      background-color: #FCCF5F;
+      color: #A10300;
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+
+    .myh1:hover {
+      background-color: #A10300;
+      color: #FCCF5F;
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+
+    .button {
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 16px;
+      margin: 4px 4px;
+      transition-duration: 0.4s;
+      cursor: pointer;
+    }
+
+    .button1 {
+      background-color: white; 
+      color: black; 
+      border: 2px solid #0df8d8ff;
+    }
+
+    .button1:hover {
+      background-color: #008f83ff;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+  <p style="font-size:50px;margin:0.5px;">&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;</p>
+  <p style="font-size:100px;margin:0.5px;">&#127875;&#127891;&#127875;</p>
+  <h1 class="myh1"> &#9829; Hogwarts Students &#9829;</h1>
+
+  {% for s in students %}
+
+    <button class="collapsible">
+      {{ s[1] }} {{ s[2] }} — {{ s[3] }}
+    </button>
+
+    <div class="content">
+      <p><b>First Name:</b> {{ s[1] }}</p>
+      <p><b>Last Name:</b> {{ s[2] }}</p>
+      <p><b>House:</b> {{ s[3] }}</p>
+      <p><b>Username:</b> {{ s[4] }}</p>
+
+      <form method="POST" action="/delete_student/{{ s[0] }}">
+        <button class="delete-btn"
+                {% if s[4] == current_user %} disabled {% endif %}>
+          Delete Student
+        </button>
+      </form>
+
+      {% if s[4] == current_user %}
+        <small><i>You cannot delete yourself.</i></small>
+      {% endif %}
+    </div>
+
+  {% endfor %}
+
+  <br>
+  <a href="/dashboard"><button class="button button1">Back</button></a>
+
+  <script>
+    var coll = document.getElementsByClassName("collapsible");
+    for (let i = 0; i < coll.length; i++) {
+      coll[i].addEventListener("click", function() {
+        this.classList.toggle("active");
+        let content = this.nextElementSibling;
+        if (content.style.maxHeight) {
+          content.style.maxHeight = null;
+        } else {
+          content.style.maxHeight = content.scrollHeight + "px";
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

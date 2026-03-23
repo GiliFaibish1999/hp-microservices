@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <title>Spells</title>
+</head>
+<body>
+
+<h1>Spells</h1>
+
+<table border="1">
+<tr>
+  <th>ID</th>
+  <th>Name</th>
+  <th>Usage</th>
+  <th>Color</th>
+  <th>Evil</th>
+  <th>Difficulty</th>
+</tr>
+
+{% for s in spells %}
+<tr>
+  <td>{{ s[0] }}</td>
+  <td>{{ s[1] }}</td>
+  <td>{{ s[2] }}</td>
+  <td>{{ s[3] }}</td>
+  <td>{{ s[4] }}</td>
+  <td>{{ s[5] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+
+<a href="/dashboard"><button>Back</button></a>
+<a href="/spells?filter=mine"><button>My Spells</button></a>
+<a href="/spells?filter=all"><button>All Spells</button></a>
+
+</body>
+</html>

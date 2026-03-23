@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-app
+  namespace: student-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flask
+  template:
+    metadata:
+      labels:
+        app: flask
+    spec:
+      containers:
+      - name: flask
+        image: student-flask:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5000
+
+        volumeMounts:
+        - mountPath: /data
+          name: sqlite-volume
+        
+        env:
+          - name: SPELLS_DB_HOST
+            value: spells-service
+          - name: SPELLS_DB_PORT
+            value: "3306"
+          - name: SPELLS_DB_NAME
+            value: spells_db
+          - name: SPELLS_DB_USER
+            valueFrom:
+              secretKeyRef:
+                name: spells-db-secret
+                key: MYSQL_USER
+          - name: SPELLS_DB_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: spells-db-secret
+                key: MYSQL_PASSWORD
+
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "256Mi"
+
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 15
+
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 5000
+          initialDelaySeconds: 5
+
+      volumes:
+      - name: sqlite-volume
+        persistentVolumeClaim:
+          claimName: sqlite-pvc

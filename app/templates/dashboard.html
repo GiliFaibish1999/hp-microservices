@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+<head>
+  <title>Dashboard</title>
+</head>
+<body>
+  
+
+  <!-- Castle -->
+  <div class="towerRoof"></div>
+  <div id="roofCenter"></div>
+  <div class="towerRoof"></div>
+  <div><div></div></div>
+  <div id="center"><div id="door"></div></div>
+  <div><div></div></div>
+  
+
+  <br>
+  <h1 style="color:powderblue;text-align:center;">Hello Wizard {{ username }}</h1>
+  <br>
+  <a href="/students"><button class="button button1">Students List</button></a>
+  <br>
+  <a href="/logout"><button class="button button1">Logout</button></a>
+  <br>
+  <a href="/spells"><button class="button button1">Spells</button></a>
+
+  <style>
+  body, div {
+    display: grid;
+  }
+  body {
+    background: #321b3bff;
+    place-content: center;
+    grid-template: 80px 100px / 50px 100px 50px;
+  }
+  div {
+    width: 50px;
+    height: 120px;
+    background: #595251ff;
+    justify-self: center;
+    align-self: end;
+  }
+  #center {
+    width: 100px;
+    height: 85px;
+  }
+  #roofCenter, .towerRoof {
+    height: 0px;
+    width: 0px;
+  }
+  #roofCenter {
+    border-left: 50px solid #321b3bff;
+    border-right: 50px solid #321b3bff;
+    border-bottom: 35px solid #6b6362ff;
+    translate: 0px 15px;
+  }
+  .towerRoof {
+    border-left: 40px solid #321b3bff;
+    border-right: 40px solid #321b3bff;
+    border-bottom: 60px solid #6b6362ff;
+    align-self: start;
+  }
+  div > div {
+    width: 20px;
+    height: 25px;
+    background: #BB9213;
+    border-radius: 30px 30px 0px 0px;
+    align-self: start;
+    margin-top: 10px;
+  }
+  #door {
+    align-self: end;
+    width: 60px;
+    height: 50px;
+  }
+  .button {
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 4px;
+    transition-duration: 0.4s;
+    cursor: pointer;
+  }
+
+  .button1 {
+    background-color: white; 
+    color: black; 
+    border: 2px solid #aa044cff;
+  }
+
+  .button1:hover {
+    background-color: #ae1662ff;
+    color: white;
+  }
+  </style>
+</body>
+</html>

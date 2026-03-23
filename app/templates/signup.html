@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+
+    <title>Forms</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="display-3 head1">Hogwards Admission Form</h1>
+
+        <small class="text-muted lead mb-2 ">
+            OF COURSE! ITS HAPPENING IN YOUR HEAD HARRY..
+            <h4 class="blockquote-footer">by Albus Dumbledor</h4>
+        </small>
+
+        <form action="/signup" method="post">
+
+            <!-- First name -->
+            <div class="form-group">
+                <label for="First-name">First Name</label>
+                <input type="text" class="form-control" name="First-name" id="first-name">
+            </div>
+
+            <!-- Last name -->
+            <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" class="form-control" name="Last-name" id="last-name">
+            </div>
+
+            <!-- Username -->
+            <div class="form-group">
+                <label for="signup-username">Username</label>
+                <input type="text" class="form-control" name="username" id="signup-username" required>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input type="password" class="form-control" name="password" id="signup-password" required>
+            </div>
+
+            <!-- Animals -->
+            <div class="form-group">
+                <h2 class="display-4 text-2">Animal you would like to bring!</h2>
+
+                <div class="form-check">
+                    <div class="form-group">
+                        <input type="radio" name="Animals" value="Owl">
+                        <label>Owl</label>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="radio" name="Animals" value="Mouse">
+                        <label>Mouse</label>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="radio" name="Animals" value="Cat">
+                        <label>Cat</label>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="radio" name="Animals" value="Niffler">
+                        <label>Niffler</label>
+                    </div>
+                </div>
+
+                <!-- Houses -->
+                <h2 class="display-4 text-2">Choose Your House!</h2>
+
+                <div id="parent">
+                    <div id="houses">
+
+                        <div class="form-check">
+                            <div class="form-group">
+                                <input type="radio" name="houses" value="GRYFFINDOR">
+                                <label>Gryffindor</label>
+                            </div>
+
+                            <div class="form-group">
+                                <input type="radio" name="houses" value="SLYTHERIN">
+                                <label>Slytherin</label>
+                            </div>
+
+                            <div class="form-group">
+                                <input type="radio" name="houses" value="HUFFLEPUFF">
+                                <label>Hufflepuff</label>
+                            </div>
+
+                            <div class="form-group">
+                                <input type="radio" name="houses" value="RAVENCLAW">
+                                <label>Ravenclaw</label>
+                            </div>
+
+                            <button id="sorting_btn" class="button">Sorting Hat!</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 🔑 NEW: hidden field for Sorting Hat result -->
+            <input type="hidden" name="houses" id="house-value">
+
+            <!-- Views -->
+            <h2 class="text-2 display-4">Now write your Views on magic!</h2>
+
+            <div class="form-group">
+                <textarea name="textarea" class="form-control" rows="8">Start Here....</textarea>
+            </div>
+
+            <button class="btn btn-lg btn-outline-dark">Submit-form</button>
+            <hr>
+        </form>
+
+        <button class="btn btn-lg btn-outline-dark">
+            <a href="login">Login</a>
+        </button>
+    </div>
+
+    <footer>
+        <h5>All students must bring their Adhar-card.</h5>
+        <h4 class="blockquote-footer">by Ministry of Magic</h4>
+    </footer>
+
+    <!-- JS (unchanged, only path fixed) -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+
+    <!-- ✅ FIXED path -->
+    <script src="{{ url_for('static', filename='sorting-hat.js') }}"></script>
+</body>
+</html>
